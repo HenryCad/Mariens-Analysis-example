@@ -1,2 +1,2 @@
-# Mariens-Analysis-example
+# Marine-Analysis-example
 TD et TP fait en cours
