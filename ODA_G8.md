@@ -32,11 +32,11 @@ Oxygen_1$o2 <- Oxygen_1$o2 * 0.032
 Oxygen_2$o2 <- Oxygen_2$o2 * 0.032
 ```
 
-#**Introduction**.
+# **Introduction**.
 
 The gulf of Cadiz is an area of high productivity, a strange phenomenon as been observe, a warm water pocket that regenerate itself and even push out some upwelling event depending on the wind this report will explore the hypothesis that these high temperature are linked with the outlet of Mediterranean near the Gibraltar detroit.
 
-#**Methods**.
+# **Methods**.
 
 To see if there is a potential correlation we will use the Rstudio software with the R.4.4.2 version of the software. All the data are extracted from the Copernicus website supported by the European commission.
 
@@ -48,7 +48,7 @@ Our area of interest is the Gulf of Cadiz area (36°50′N 7°10′W), with 2 po
 point 1 7.886W 36.903N
 Point 2: 5.983W, 35.979N
 
-#**Variables and Databases**.
+# **Variables and Databases**.
 
 The variables that will be studied are as follows, Salinity, Sea surface temperature in°C and O2 concentration in $mmol/m^3$. These variables are related on the physical level, as gases tend to dissolves as temperature decrease. Salinity and temperature (SST) affect sea water density, wich affect thermohaline ocean circulation. 
 
@@ -59,7 +59,7 @@ IBI_ANALYSISFORECAST_BGC_005_004.
 
 For each of our variables there is 366 observations. 
 
-#**Data Visualization**.
+# **Data Visualization**.
 
 ```{r}
 O2.station1 <- ggplot(Oxygen_1) +
@@ -109,7 +109,7 @@ grid.arrange(So.station1,So.station2, ncol=2)
 grid.arrange(Temp.station1,Temp.station2, ncol=2)
 ```
 
-#**Data Aggregation**.
+# **Data Aggregation**.
 
 ```{r, include=FALSE}
 Oxygen_1 <- Oxygen_1 |>
@@ -181,7 +181,7 @@ grid.arrange(monthly.sst.station1,monthly.sst.station2, ncol = 2)
 ```
 
 
-#**Descriptive Statistics**.
+# **Descriptive Statistics**.
 
 ```{r, include=FALSE}
 Station_1 <- data.frame(Oxygen_1$time, Oxygen_1$o2, Salinity_1$so,SST_1$thetao)
@@ -224,7 +224,7 @@ the skewness test shows us that the median is the strongest descriptive statisti
 -identifications of anomalies
 -Boxplot analysis
 
-#**Comparative Analysis**.
+# **Comparative Analysis**.
 
 -Comparative Analysis of variables in each station
 
@@ -548,7 +548,7 @@ with(Station_2, cor.test(Salinity, SST, alternative="two.sided",
 p-value = 0.00114 < 0.05, so $H_0$ is rejected. We can safely assume that there is a correlation between Salinity and Temperature in Station 2. However as $\rho_s = 0.13$ this correlation is small.
 
 
-##Comparative Analysis of variables between stations.
+## Comparative Analysis of variables between stations.
   -**Oxygen**
 We are looking for a correlation between the O2 in Station 1 and Station 2.
 ```{r, include=FALSE}
@@ -561,7 +561,7 @@ Oxygen <- within(Oxygen, {
 })
 ```
 
-#Graphic representation of O2 in both Station. 
+# Graphic representation of O2 in both Station. 
 
 ```{r}
 ggplot(Oxygen, aes(x=date)) + 
@@ -673,7 +673,7 @@ Salinity <- within(Salinity, {
 })
 ```
 
-#Graphic representation of Salinity in both stations. 
+# Graphic representation of Salinity in both stations. 
 
 ```{r}
 ggplot(Salinity, aes(x=date)) + 
@@ -685,7 +685,7 @@ ggplot(Salinity, aes(x=date)) +
   theme_minimal()
 ```
 
-#Normality test.
+# Normality test.
 
 -Graphical Analysis. 
 
@@ -790,7 +790,7 @@ SST <- within(SST, {
 })
 ```
 
-#Graphic representation of Temperature in both stations.
+# Graphic representation of Temperature in both stations.
 
 ```{r}
 ggplot(Salinity, aes(x=date)) + 
